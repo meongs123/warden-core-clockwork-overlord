@@ -1,0 +1,46 @@
+{
+  "probe": "save",
+  "steps": [
+    {
+      "name": "fresh profile starts with empty high scores",
+      "ok": true,
+      "detail": "S.highScores=[] localStorage=[]"
+    },
+    {
+      "name": "high scores survive reload (load path)",
+      "ok": false,
+      "detail": "after reload state=[] ls=[]"
+    },
+    {
+      "name": "list stays sorted desc",
+      "ok": true,
+      "detail": "[]"
+    },
+    {
+      "name": "list capped at top 5",
+      "ok": true,
+      "detail": "length=0 (distinct scores banked=0)"
+    },
+    {
+      "name": "6th score evicts the lowest (cap enforced)",
+      "ok": null,
+      "detail": "NOT VERIFIED — only 0 distinct scores banked in budget; cap logic (slice(0,5) in saveHighScore) still needs a 6-score session"
+    }
+  ],
+  "consoleErrors": [],
+  "pageErrors": [],
+  "failedRequests": [],
+  "externalRequests": [],
+  "startedAt": "2026-12-02T17:33:06.707Z",
+  "cycles": [
+    {
+      "cycle": 1,
+      "reached": false
+    }
+  ],
+  "reloadedList": {
+    "state": [],
+    "ls": []
+  },
+  "allScoresSeen": []
+}

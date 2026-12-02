@@ -20,7 +20,7 @@ import path from 'node:path';
 import { WORKDIR, serve, launchBrowser, attachCollectors, state, clickStart, sleep, nearestEnemy, driveBot, releaseAllKeys, detectRestart } from './probe_common.mjs';
 
 const PORT = parseInt(process.argv[2] || '8950', 10);
-const REPORT = path.join(WORKDIR, 'qa-probe-sniper.json');
+const REPORT = path.join(WORKDIR, 'repo-v25', 'sessions', 'probe-logs', 'qa-probe-sniper.json');
 const BUDGET_MS = 600000; // 10 min
 
 const R = { probe: 'sniper', steps: [], consoleErrors: [], pageErrors: [], failedRequests: [], externalRequests: [], startedAt: new Date().toISOString(), runs: [], sniperIdsSeen: [], rushAttempts: 0, sniperCounterKills: 0, maxWave: 1 };

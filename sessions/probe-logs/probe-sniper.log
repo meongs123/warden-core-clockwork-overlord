@@ -1,0 +1,11 @@
+PASS sniper hunt starts — mode=playing wave=1
+  max wave now 2 (t=15s)
+  max wave now 3 (t=26s)
+  max wave now 4 (t=43s)
+  run banked: wave=4 score=5150 counters={"dasher":3,"shielder":1} sniperKillsTotal=0
+  run banked: wave=4 score=5920 counters={"dasher":3,"shielder":1} sniperKillsTotal=0
+  max wave now 5 (t=213s)
+  run banked: wave=5 score=15595 counters={"dasher":4,"bomber":1} sniperKillsTotal=0
+  run banked: wave=5 score=13270 counters={"dasher":2} sniperKillsTotal=0
+  RUSH attempt #1: sniper hp=23 dist=61
+  run banked: wave=5 score=15860 counters={"dasher":3} sniperKillsTotal=0

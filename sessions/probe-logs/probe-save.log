@@ -1,0 +1,8 @@
+PASS fresh profile starts with empty high scores — S.highScores=[] localStorage=[]
+  cycle 1: game over NOT reached in 150s idle
+FAIL high scores survive reload (load path) — after reload state=[] ls=[]
+PASS list stays sorted desc — []
+PASS list capped at top 5 — length=0 (distinct scores banked=0)
+SKIP 6th score evicts the lowest — only 0 distinct scores banked in budget
+SAVE SUMMARY 3/4 steps passed; consoleErrors=0 pageErrors=0 failedReq=0 externalReq=0
+REPORT: /home/hatch/workspace/makefun/best-arcade-game-20261201-2000-run-20261202/repo-v25/sessions/probe-logs/qa-probe-save.json

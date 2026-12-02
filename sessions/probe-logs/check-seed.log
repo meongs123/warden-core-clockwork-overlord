@@ -1,0 +1,14 @@
+  A seed=123 dwell=4417ms mode=playing kinds=["dasher","dasher","swarm","swarm","swarm","swarm"] nextWave=["spitter","swarm","spitter","dasher","swarm","swarm","spitter","swarm"]
+  B seed=123 dwell=2262ms mode=playing kinds=["dasher","dasher","swarm","swarm","swarm","swarm"] nextWave=["spitter","swarm","spitter","dasher","swarm","swarm","spitter","swarm"]
+PASS ?seed=123 repeats Wave-1 kinds (run A vs B) — A=["dasher","dasher","swarm","swarm","swarm","swarm"] B=["dasher","dasher","swarm","swarm","swarm","swarm"]
+PASS ?seed=123 repeats Wave-1 spawn positions (within walk tolerance) — max |Δ| = 2u over 6 enemies (read ~120ms after start)
+PASS ?seed=123 repeats pre-rolled Wave 2 (run A vs B) — A=["spitter","swarm","spitter","dasher","swarm","swarm","spitter","swarm"] B=["spitter","swarm","spitter","dasher","swarm","swarm","spitter","swarm"]
+  B wave2 cleared=true kinds=["spitter","swarm","spitter","dasher","swarm","swarm","spitter","swarm"] preRoll=["spitter","swarm","spitter","dasher","swarm","swarm","spitter","swarm"]
+PASS Wave-2 spawn == pre-rolled nextWave (kinds, in order) — spawned=["spitter","swarm","spitter","dasher","swarm","swarm","spitter","swarm"] preRoll=["spitter","swarm","spitter","dasher","swarm","swarm","spitter","swarm"]
+PASS Threat Strip preview = first 2 distinct pre-roll kinds — strip would show ["spitter","swarm"] from pre-roll ["spitter","swarm","spitter","dasher","swarm","swarm","spitter","swarm"]
+  C seed=124 kinds=["dasher","swarm","dasher","swarm","swarm","dasher"] nextWave=["dasher","swarm","dasher","spitter","swarm","swarm","swarm","swarm"]
+PASS ?seed=124 differs from ?seed=123 (seed drives RNG) — C kinds=["dasher","swarm","dasher","swarm","swarm","dasher"] vs A kinds=["dasher","dasher","swarm","swarm","swarm","swarm"]
+  D unseeded kinds=["dasher","dasher","swarm","swarm","dasher","swarm"] E unseeded kinds=["swarm","swarm","swarm","swarm","swarm","swarm"]
+PASS unseeded loads diverge (live play NOT deterministic) — D=["dasher","dasher","swarm","swarm","dasher","swarm"] E=["swarm","swarm","swarm","swarm","swarm","swarm"]
+SEED SUMMARY 7/7 steps passed; consoleErrors=0 pageErrors=0 failedReq=0 externalReq=0
+REPORT: /home/hatch/workspace/makefun/best-arcade-game-20261201-2000-run-20261202/repo-v25/sessions/probe-logs/qa-check-seed.json

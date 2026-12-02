@@ -1,0 +1,17 @@
+PASS page loads, state exposed — {"mode":"attract","wave":1,"lives":3,"credits":3,"enemies":8}
+PASS game starts on click — mode=playing wave=1 enemies=6
+PASS WASD moves player (4 dirs) — {"KeyW":{"dx":0,"dy":-200,"moved":true},"KeyA":{"dx":-230,"dy":0,"moved":true},"KeyS":{"dx":230,"dy":300,"moved":true},"KeyD":{"dx":190,"dy":0,"moved":true}}
+PASS dash fires (dashCd set, player displaces) — maxDashT=0.063 dashCdSeen=true maxDisplacement=107px respawned=false pos 830,660 -> 751,511
+PASS parry fires (parryCd set, parry window seen) — maxParryT=0.18 parryCdSeen=true
+FAIL click-hold shoots and kills (score rises) — score 120->200 waveKills 1->2 grazeKills=2
+PASS player takes a hit (hp/lives drop or invuln seen) — php 2->3 lives 2->1 invulnSeen=true
+PASS warden takes damage (hp < 100) — wardenHp 94.99999999999993 -> 49.99999999999929
+PASS score/wave progress during active play — score 200->1120 wave 1->2 waveKills=0/8
+PASS wave clears and next wave starts — wave now=2 score=1120 hazard=surge
+PASS G toggles field guide — guideOpen true -> false
+PASS R restarts mid-game — score 1120->0 wave 2->1
+PASS live game over reached by idling — score=0 wave=1 lives=0 credits=3 highScores=[0]
+PASS final score saved to high scores — highScores=[0] score=0
+PASS R restarts from live game over, credit spent — mode=playing credits 3->2 score=0
+COMBAT SUMMARY 14/15 steps passed; consoleErrors=0 pageErrors=0 failedReq=0 externalReq=0
+REPORT: /home/hatch/workspace/makefun/best-arcade-game-20261201-2000-run-20261202/repo-v25/sessions/probe-logs/qa-probe-combat.json

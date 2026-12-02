@@ -13,7 +13,7 @@ import path from 'node:path';
 import { WORKDIR, serve, launchBrowser, attachCollectors, state, clickStart, sleep, nearestEnemy, driveBot, releaseAllKeys } from './probe_common.mjs';
 
 const PORT = parseInt(process.argv[2] || '8946', 10);
-const REPORT = path.join(WORKDIR, 'qa-probe-save.json');
+const REPORT = path.join(WORKDIR, 'repo-v25', 'sessions', 'probe-logs', 'qa-probe-save.json');
 const BUDGET_MS = 480000; // 8 min
 const MAX_CYCLES = 6; // 6th banked score proves the top-5 cap evicts the lowest
 const LS_KEY = 'prism-warden-high-scores';

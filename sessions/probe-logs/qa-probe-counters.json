@@ -1,0 +1,140 @@
+{
+  "probe": "counters",
+  "steps": [
+    {
+      "name": "game starts for counters probe",
+      "ok": true,
+      "detail": "mode=playing wave=1"
+    },
+    {
+      "name": "counter SWARM lands",
+      "ok": true,
+      "detail": "cumulative=1 bestSingleRun=1"
+    },
+    {
+      "name": "counter DASHER lands",
+      "ok": true,
+      "detail": "cumulative=10 bestSingleRun=5"
+    },
+    {
+      "name": "counter SPITTER lands",
+      "ok": true,
+      "detail": "cumulative=1 bestSingleRun=1"
+    },
+    {
+      "name": "counter IRONCLAD lands",
+      "ok": true,
+      "detail": "cumulative=1 bestSingleRun=1"
+    },
+    {
+      "name": "counter SHIELDER lands",
+      "ok": true,
+      "detail": "cumulative=1 bestSingleRun=1"
+    },
+    {
+      "name": "counter SNIPER lands",
+      "ok": true,
+      "detail": "cumulative=1 bestSingleRun=1"
+    },
+    {
+      "name": "counter BOMBER lands",
+      "ok": true,
+      "detail": "cumulative=1 bestSingleRun=1"
+    },
+    {
+      "name": "all 7 counters in one run",
+      "ok": true,
+      "detail": "bestSingleRun={\"swarm\":1,\"dasher\":5,\"spitter\":1,\"ironclad\":1,\"shielder\":1,\"sniper\":1,\"bomber\":1}"
+    }
+  ],
+  "consoleErrors": [],
+  "pageErrors": [],
+  "failedRequests": [],
+  "externalRequests": [],
+  "startedAt": "2026-12-02T17:29:48.610Z",
+  "cumulative": {
+    "swarm": 1,
+    "dasher": 10,
+    "spitter": 1,
+    "ironclad": 1,
+    "shielder": 1,
+    "sniper": 1,
+    "bomber": 1
+  },
+  "bestSingleRun": {
+    "swarm": 1,
+    "dasher": 5,
+    "spitter": 1,
+    "ironclad": 1,
+    "shielder": 1,
+    "sniper": 1,
+    "bomber": 1
+  },
+  "achievedCumulative": [
+    "swarm",
+    "dasher",
+    "spitter",
+    "ironclad",
+    "shielder",
+    "sniper",
+    "bomber"
+  ],
+  "achievedSingleRun": [
+    "swarm",
+    "dasher",
+    "spitter",
+    "ironclad",
+    "shielder",
+    "sniper",
+    "bomber"
+  ],
+  "runs": [
+    {
+      "score": 3130,
+      "wave": 3,
+      "counterKills": {
+        "swarm": 1,
+        "dasher": 1,
+        "spitter": 1
+      },
+      "grazeKills": 4
+    },
+    {
+      "score": 6510,
+      "wave": 3,
+      "counterKills": {
+        "dasher": 2,
+        "ironclad": 1
+      },
+      "grazeKills": 6
+    },
+    {
+      "score": 17100,
+      "wave": 5,
+      "counterKills": {
+        "dasher": 5,
+        "shielder": 1,
+        "sniper": 1
+      },
+      "grazeKills": 14
+    },
+    {
+      "score": 11505,
+      "wave": 5,
+      "counterKills": {
+        "dasher": 2,
+        "bomber": 1
+      },
+      "grazeKills": 16
+    }
+  ],
+  "spawnedKinds": [
+    "dasher",
+    "swarm",
+    "spitter",
+    "ironclad",
+    "shielder",
+    "sniper",
+    "bomber"
+  ]
+}

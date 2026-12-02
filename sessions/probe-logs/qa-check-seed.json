@@ -1,0 +1,228 @@
+{
+  "probe": "check-seed",
+  "steps": [
+    {
+      "name": "?seed=123 repeats Wave-1 kinds (run A vs B)",
+      "ok": true,
+      "detail": "A=[\"dasher\",\"dasher\",\"swarm\",\"swarm\",\"swarm\",\"swarm\"] B=[\"dasher\",\"dasher\",\"swarm\",\"swarm\",\"swarm\",\"swarm\"]"
+    },
+    {
+      "name": "?seed=123 repeats Wave-1 spawn positions (within walk tolerance)",
+      "ok": true,
+      "detail": "max |Δ| = 2u over 6 enemies (read ~120ms after start)"
+    },
+    {
+      "name": "?seed=123 repeats pre-rolled Wave 2 (run A vs B)",
+      "ok": true,
+      "detail": "A=[\"spitter\",\"swarm\",\"spitter\",\"dasher\",\"swarm\",\"swarm\",\"spitter\",\"swarm\"] B=[\"spitter\",\"swarm\",\"spitter\",\"dasher\",\"swarm\",\"swarm\",\"spitter\",\"swarm\"]"
+    },
+    {
+      "name": "Wave-2 spawn == pre-rolled nextWave (kinds, in order)",
+      "ok": true,
+      "detail": "spawned=[\"spitter\",\"swarm\",\"spitter\",\"dasher\",\"swarm\",\"swarm\",\"spitter\",\"swarm\"] preRoll=[\"spitter\",\"swarm\",\"spitter\",\"dasher\",\"swarm\",\"swarm\",\"spitter\",\"swarm\"]"
+    },
+    {
+      "name": "Threat Strip preview = first 2 distinct pre-roll kinds",
+      "ok": true,
+      "detail": "strip would show [\"spitter\",\"swarm\"] from pre-roll [\"spitter\",\"swarm\",\"spitter\",\"dasher\",\"swarm\",\"swarm\",\"spitter\",\"swarm\"]"
+    },
+    {
+      "name": "?seed=124 differs from ?seed=123 (seed drives RNG)",
+      "ok": true,
+      "detail": "C kinds=[\"dasher\",\"swarm\",\"dasher\",\"swarm\",\"swarm\",\"dasher\"] vs A kinds=[\"dasher\",\"dasher\",\"swarm\",\"swarm\",\"swarm\",\"swarm\"]"
+    },
+    {
+      "name": "unseeded loads diverge (live play NOT deterministic)",
+      "ok": true,
+      "detail": "D=[\"dasher\",\"dasher\",\"swarm\",\"swarm\",\"dasher\",\"swarm\"] E=[\"swarm\",\"swarm\",\"swarm\",\"swarm\",\"swarm\",\"swarm\"]"
+    }
+  ],
+  "consoleErrors": [],
+  "pageErrors": [],
+  "failedRequests": [],
+  "externalRequests": [],
+  "startedAt": "2026-12-02T17:33:06.628Z",
+  "runs": {
+    "A": {
+      "seed": 123,
+      "dwellMs": 4417,
+      "mode": "playing",
+      "wave": 1,
+      "kinds": [
+        "dasher",
+        "dasher",
+        "swarm",
+        "swarm",
+        "swarm",
+        "swarm"
+      ],
+      "pos": [
+        [
+          1187,
+          449
+        ],
+        [
+          375,
+          152
+        ],
+        [
+          599,
+          652
+        ],
+        [
+          1182,
+          630
+        ],
+        [
+          461,
+          656
+        ],
+        [
+          468,
+          158
+        ]
+      ],
+      "nextWave": [
+        "spitter",
+        "swarm",
+        "spitter",
+        "dasher",
+        "swarm",
+        "swarm",
+        "spitter",
+        "swarm"
+      ],
+      "nextBoss": false
+    },
+    "B": {
+      "seed": 123,
+      "dwellMs": 2262,
+      "mode": "playing",
+      "wave": 1,
+      "kinds": [
+        "dasher",
+        "dasher",
+        "swarm",
+        "swarm",
+        "swarm",
+        "swarm"
+      ],
+      "pos": [
+        [
+          1187,
+          449
+        ],
+        [
+          374,
+          152
+        ],
+        [
+          599,
+          654
+        ],
+        [
+          1183,
+          630
+        ],
+        [
+          459,
+          657
+        ],
+        [
+          467,
+          156
+        ]
+      ],
+      "nextWave": [
+        "spitter",
+        "swarm",
+        "spitter",
+        "dasher",
+        "swarm",
+        "swarm",
+        "spitter",
+        "swarm"
+      ],
+      "nextBoss": false,
+      "wave2kinds": [
+        "spitter",
+        "swarm",
+        "spitter",
+        "dasher",
+        "swarm",
+        "swarm",
+        "spitter",
+        "swarm"
+      ],
+      "wave2wave": 2,
+      "stripPreview": [
+        "spitter",
+        "swarm"
+      ]
+    },
+    "C": {
+      "seed": 124,
+      "dwellMs": 2400,
+      "kinds": [
+        "dasher",
+        "swarm",
+        "dasher",
+        "swarm",
+        "swarm",
+        "dasher"
+      ],
+      "nextWave": [
+        "dasher",
+        "swarm",
+        "dasher",
+        "spitter",
+        "swarm",
+        "swarm",
+        "swarm",
+        "swarm"
+      ]
+    },
+    "D": {
+      "seed": null,
+      "kinds": [
+        "dasher",
+        "dasher",
+        "swarm",
+        "swarm",
+        "dasher",
+        "swarm"
+      ],
+      "nextWave": [
+        "swarm",
+        "dasher",
+        "swarm",
+        "swarm",
+        "swarm",
+        "swarm",
+        "swarm",
+        "swarm"
+      ]
+    },
+    "E": {
+      "seed": null,
+      "kinds": [
+        "swarm",
+        "swarm",
+        "swarm",
+        "swarm",
+        "swarm",
+        "swarm"
+      ],
+      "nextWave": [
+        "swarm",
+        "swarm",
+        "spitter",
+        "spitter",
+        "swarm",
+        "spitter",
+        "swarm",
+        "spitter"
+      ]
+    }
+  }
+}

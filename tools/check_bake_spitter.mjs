@@ -10,7 +10,7 @@ import { execFileSync } from 'node:child_process';
 import { WORKDIR, serve, launchBrowser, attachCollectors, state, clickStart, sleep, nearestEnemy, driveBot, releaseAllKeys, detectRestart } from './probe_common.mjs';
 
 const PORT = parseInt(process.argv[2] || '8952', 10);
-const REPORT = path.join(WORKDIR, 'qa-check-bake-spitter.json');
+const REPORT = path.join(WORKDIR, 'repo-v25', 'sessions', 'probe-logs', 'qa-check-bake-spitter.json');
 const PY = '/home/hatch/workspace/tools/playwright-venv/bin/python';
 const BUDGET_MS = 300000;
 
@@ -61,10 +61,10 @@ const step = (name, ok, detail) => { R.steps.push({ name, ok, detail }); console
           const p = window.PrismRender.projectIso(x, y, { w: 1280, h: 720 });
           return { x: Math.round(p.x), y: Math.round(p.y) };
         }, [sp.x, sp.y]);
-        await page.screenshot({ path: path.join(WORKDIR, 'qa-spitter-frame.png') });
+        await page.screenshot({ path: path.join(WORKDIR, 'repo-v25', 'sessions', 'probe-logs', 'qa-spitter-frame.png') });
         execFileSync(PY, ['-c',
           'import sys; from PIL import Image; im = Image.open(sys.argv[1]).convert("RGB"); x, y = int(sys.argv[3]), int(sys.argv[4]); w, h = 160, 160; x = max(0, min(x - 80, im.size[0] - w)); y = max(0, min(y - 80, im.size[1] - h)); im.crop((x, y, x + w, y + h)).resize((320, 320), Image.NEAREST).save(sys.argv[2])',
-          path.join(WORKDIR, 'qa-spitter-frame.png'), path.join(WORKDIR, 'qa-spitter-closeup.png'), String(pos.x), String(pos.y)], { stdio: 'pipe' });
+          path.join(WORKDIR, 'repo-v25', 'sessions', 'probe-logs', 'qa-spitter-frame.png'), path.join(WORKDIR, 'repo-v25', 'sessions', 'probe-logs', 'qa-spitter-closeup.png'), String(pos.x), String(pos.y)], { stdio: 'pipe' });
         R.spitter = { id: sp.id, world: { x: sp.x, y: sp.y }, screen: pos, wave: s.wave };
         console.log(`  spitter close-up: #${sp.id} screen (${pos.x},${pos.y}) wave=${s.wave} — VISUAL: muzzle at top edge of sprite`);
         done = true;

@@ -15,7 +15,7 @@ import path from 'node:path';
 import { WORKDIR, serve, launchBrowser, attachCollectors, state, clickStart, sleep, nearestEnemy, driveBot, releaseAllKeys, detectRestart } from './probe_common.mjs';
 
 const PORT = parseInt(process.argv[2] || '8944', 10);
-const REPORT = path.join(WORKDIR, 'qa-probe-boss.json');
+const REPORT = path.join(WORKDIR, 'repo-v25', 'sessions', 'probe-logs', 'qa-probe-boss.json');
 const BUDGET_MS = 720000; // 12 min
 
 const R = { probe: 'boss', steps: [], consoleErrors: [], pageErrors: [], failedRequests: [], externalRequests: [], startedAt: new Date().toISOString(), bossSpawned: false, bossSpawn: null, phasesSeen: [], minBossHp: null, maxBossHp: null, bossKilled: false, bossKillScore: null, bossKillWave: null, waveAfterKill: null, attempts: 0, bossFightSeconds: 0, maxEnemyShotsDuringBoss: 0, summonsSeen: false, timeline: [] };

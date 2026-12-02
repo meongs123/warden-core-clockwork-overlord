@@ -16,7 +16,7 @@ import path from 'node:path';
 import { WORKDIR, serve, launchBrowser, attachCollectors, state, clickStart, sleep, nearestEnemy, driveBot, releaseAllKeys, mergeCounters, detectRestart } from './probe_common.mjs';
 
 const PORT = parseInt(process.argv[2] || '8943', 10);
-const REPORT = path.join(WORKDIR, 'qa-probe-counters.json');
+const REPORT = path.join(WORKDIR, 'repo-v25', 'sessions', 'probe-logs', 'qa-probe-counters.json');
 const BUDGET_MS = 720000; // 12 min
 const KINDS = ['swarm', 'dasher', 'spitter', 'ironclad', 'shielder', 'sniper', 'bomber'];
 const WARDEN = { x: 640, y: 405 };

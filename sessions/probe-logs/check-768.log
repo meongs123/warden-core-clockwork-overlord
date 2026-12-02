@@ -1,0 +1,9 @@
+PASS (a) guide opens at 768x480 (shot for visual check) — guideOpen=true qa-768-guide.png 194008 bytes — VISUAL: HUD top + ENEMY COUNTERS panel hidden, COUNTER text inside parchment
+<string>:1: DeprecationWarning: Image.Image.getdata is deprecated and will be removed in Pillow 14 (2027-10-15). Use get_flattened_data instead.
+  gear pair: swarm #5 screen (328,183) -> (587,313) dt=4.1s speed=2 rad/s expected rotation=109.8 deg; crop pixel diff=92.6%
+PASS (c) Sprite Baker wired (index loads it, window.PrismSprites live) — indexLoads=true bakerFile=true defsFile=true window.PrismSprites=true
+PASS (c) gear-rotation pair captured (2 frames, same enemy, 1.5s apart) — diff=92.6% expected rotation=109.8 deg (dt=4.1s x 2 rad/s) crops qa-gear-a.png/qa-gear-b.png — VISUAL: brass spoke+rivet angle must differ
+PASS (b) shots 01+03 downscaled to 768x480 for header/hazard check — {"01-cover-combat-768":{"file":"qa-shot01-768.png","bytes":350343},"03-boss-wave-768":{"file":"qa-shot03-768.png","bytes":328522},"02-field-guide-768":{"file":"qa-shot02-768.png","bytes":312663},"01-cover-combat-300":{"file":"qa-cover-300px.png","bytes":69722}}
+PASS (b) cover downscaled to 300px — {"file":"qa-cover-300px.png","bytes":69722}
+CHECK-768 SUMMARY 5/5 steps passed; consoleErrors=0 pageErrors=0 failedReq=0 externalReq=0
+REPORT: /home/hatch/workspace/makefun/best-arcade-game-20261201-2000-run-20261202/repo-v25/sessions/probe-logs/qa-check-768.json

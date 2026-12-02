@@ -1,0 +1,8 @@
+PASS game starts for graze probe — mode=playing wave=1
+  GRAZE KILL +3 (run=3 total=3) score=450 chain=6 mult=x2
+PASS graze kills register (S.grazeKills >= 3) — total grazeKills=3 (target 3) in 11s, final wave=1 score=610
+PASS GRAZE floater shown (double-points label) — floaters seen: ["+80 GRAZE x1","+80 GRAZE x2","+160 GRAZE x2"]
+PASS multiplier climbs past x1 (chain pays for risk) — maxMultiplier=x2 maxChain=6
+FAIL Graze Charge Bar fills from graze play (visual charge system) — maxGrazeCharge=0 overdriveSeen=true (charge: near miss +8, graze kill +20; 40 = 6s Overdrive)
+GRAZE SUMMARY 4/5 steps passed; consoleErrors=0 pageErrors=0 failedReq=0 externalReq=0
+REPORT: /home/hatch/workspace/makefun/best-arcade-game-20261201-2000-run-20261202/repo-v25/sessions/probe-logs/qa-probe-graze.json

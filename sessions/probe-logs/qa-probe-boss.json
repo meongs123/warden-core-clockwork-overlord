@@ -1,0 +1,105 @@
+{
+  "probe": "boss",
+  "steps": [
+    {
+      "name": "game starts for boss probe",
+      "ok": true,
+      "detail": "mode=playing wave=1"
+    },
+    {
+      "name": "boss spawns on wave 5",
+      "ok": true,
+      "detail": "hp=860/900 phase=1 radius=64"
+    },
+    {
+      "name": "boss takes damage (hp falls while firing)",
+      "ok": true,
+      "detail": "hp 900 -> min 300 (fight 3s)"
+    },
+    {
+      "name": "boss phase transitions observed (1->2->3)",
+      "ok": true,
+      "detail": "phases seen=[1,2,3]"
+    },
+    {
+      "name": "boss attacks (enemy shots / summons during fight)",
+      "ok": true,
+      "detail": "maxEnemyShots=21 summonsSeen=false"
+    },
+    {
+      "name": "boss kill: Colossus down, wave clears to 6",
+      "ok": false,
+      "detail": "NOT KILLED — min hp 300/900, phases [1,2,3], attempts=1"
+    }
+  ],
+  "consoleErrors": [],
+  "pageErrors": [],
+  "failedRequests": [],
+  "externalRequests": [],
+  "startedAt": "2026-12-02T17:33:06.649Z",
+  "bossSpawned": true,
+  "bossSpawn": {
+    "wave": 5,
+    "hp": 860,
+    "maxHp": 900,
+    "phase": 1,
+    "radius": 64,
+    "x": 640,
+    "y": 226
+  },
+  "phasesSeen": [
+    1,
+    2,
+    3
+  ],
+  "minBossHp": 300,
+  "maxBossHp": 900,
+  "bossKilled": false,
+  "bossKillScore": null,
+  "bossKillWave": null,
+  "waveAfterKill": null,
+  "attempts": 1,
+  "bossFightSeconds": 3,
+  "maxEnemyShotsDuringBoss": 21,
+  "summonsSeen": false,
+  "timeline": [
+    "21.2s wave 1 -> 2 (score=1000 lives=3)",
+    "35.2s wave 2 -> 3 (score=5450 lives=3)",
+    "53.8s wave 3 -> 4 (score=7090 lives=2)",
+    "61.5s stray restart detected (score 8570 -> 0) — re-baselining boss fight",
+    "67.8s wave 1 -> 2 (score=690 lives=3)",
+    "79.5s wave 2 -> 3 (score=2010 lives=3)",
+    "91.9s stray restart detected (score 2780 -> 0) — re-baselining boss fight",
+    "97.9s wave 1 -> 2 (score=800 lives=3)",
+    "113.5s wave 2 -> 3 (score=2110 lives=2)",
+    "125.4s wave 3 -> 4 (score=4710 lives=1)",
+    "139.5s wave 4 -> 5 (score=9040 lives=1)",
+    "139.5s BOSS SPAWN wave=5 hp=860/900 phase=1 radius=64",
+    "139.5s boss phase 1 at hp=860/900",
+    "141.6s boss phase 2 at hp=460/900",
+    "143.2s game over (score=9040 wave=5 bossSeen=true) credits=1",
+    "151.4s wave 1 -> 2 (score=1030 lives=3)",
+    "163.2s wave 2 -> 3 (score=2270 lives=3)",
+    "177.0s wave 3 -> 4 (score=5570 lives=2)",
+    "186.3s wave 4 -> 5 (score=9620 lives=1)",
+    "190.8s boss phase 3 at hp=300/900",
+    "191.4s game over (score=9620 wave=5 bossSeen=true) credits=0",
+    "191.4s out of credits — stopping"
+  ],
+  "_t0": 1796232788329,
+  "endState": {
+    "mode": "gameover",
+    "wave": 5,
+    "score": 9620,
+    "lives": 0,
+    "boss": {
+      "x": 640,
+      "y": 315,
+      "hp": 220,
+      "maxHp": 900,
+      "phase": 3,
+      "state": "walk",
+      "radius": 64
+    }
+  }
+}

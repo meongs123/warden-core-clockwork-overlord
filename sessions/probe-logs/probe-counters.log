@@ -1,0 +1,26 @@
+PASS game starts for counters probe — mode=playing wave=1
+  counters so far: {"swarm":1} wave=1 score=120
+  counters so far: {"swarm":1,"dasher":1} wave=1 score=590
+  parry attempt: shot 58px away, spitter at 193px
+  parry attempt: shot 68px away, spitter at 176px
+  parry attempt: shot 135px away, spitter at 187px
+  parry attempt: shot 67px away, spitter at 118px
+  counters so far: {"swarm":1,"dasher":1,"spitter":1} wave=2 score=1610
+  run banked: {"swarm":1,"dasher":1,"spitter":1} cumulative={"swarm":1,"dasher":1,"spitter":1}
+  counters so far: {"swarm":1,"dasher":2,"spitter":1,"ironclad":1} wave=3 score=6470
+  run banked: {"dasher":2,"ironclad":1} cumulative={"swarm":1,"dasher":3,"spitter":1,"ironclad":1}
+  counters so far: {"swarm":1,"dasher":2,"spitter":1,"ironclad":1,"shielder":1} wave=3 score=4290
+  counters so far: {"swarm":1,"dasher":4,"spitter":1,"ironclad":1,"shielder":1,"sniper":1} wave=4 score=13730
+  run banked: {"dasher":5,"shielder":1,"sniper":1} cumulative={"swarm":1,"dasher":8,"spitter":1,"ironclad":1,"shielder":1,"sniper":1}
+  counters so far: {"swarm":1,"dasher":2,"spitter":1,"ironclad":1,"shielder":1,"sniper":1,"bomber":1} wave=4 score=6905
+  run banked: {"dasher":2,"bomber":1} cumulative={"swarm":1,"dasher":10,"spitter":1,"ironclad":1,"shielder":1,"sniper":1,"bomber":1}
+PASS counter SWARM lands — cumulative=1 bestSingleRun=1
+PASS counter DASHER lands — cumulative=10 bestSingleRun=5
+PASS counter SPITTER lands — cumulative=1 bestSingleRun=1
+PASS counter IRONCLAD lands — cumulative=1 bestSingleRun=1
+PASS counter SHIELDER lands — cumulative=1 bestSingleRun=1
+PASS counter SNIPER lands — cumulative=1 bestSingleRun=1
+PASS counter BOMBER lands — cumulative=1 bestSingleRun=1
+PASS all 7 counters in one run — bestSingleRun={"swarm":1,"dasher":5,"spitter":1,"ironclad":1,"shielder":1,"sniper":1,"bomber":1}
+COUNTERS SUMMARY 9/9 steps passed; cumulative={"swarm":1,"dasher":10,"spitter":1,"ironclad":1,"shielder":1,"sniper":1,"bomber":1}; spawnedKinds=["dasher","swarm","spitter","ironclad","shielder","sniper","bomber"]; consoleErrors=0 pageErrors=0 failedReq=0 externalReq=0
+REPORT: /home/hatch/workspace/makefun/best-arcade-game-20261201-2000-run-20261202/repo-v25/sessions/probe-logs/qa-probe-counters.json

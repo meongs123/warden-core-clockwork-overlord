@@ -17,7 +17,7 @@ import path from 'node:path';
 import { WORKDIR, serve, launchBrowser, attachCollectors, state, sleep, nearestEnemy, driveBot, releaseAllKeys } from './probe_common.mjs';
 
 const PORT = parseInt(process.argv[2] || '8948', 10);
-const REPORT = path.join(WORKDIR, 'qa-check-seed.json');
+const REPORT = path.join(WORKDIR, 'repo-v25', 'sessions', 'probe-logs', 'qa-check-seed.json');
 
 const R = { probe: 'check-seed', steps: [], consoleErrors: [], pageErrors: [], failedRequests: [], externalRequests: [], startedAt: new Date().toISOString(), runs: {} };
 const step = (name, ok, detail) => { R.steps.push({ name, ok, detail }); console.log(`${ok ? 'PASS' : 'FAIL'} ${name} — ${detail}`); };

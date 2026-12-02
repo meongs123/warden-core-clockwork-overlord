@@ -12,7 +12,7 @@ import path from 'node:path';
 import { WORKDIR, serve, launchBrowser, attachCollectors, state, clickStart, sleep, nearestEnemy, driveBot, releaseAllKeys } from './probe_common.mjs';
 
 const PORT = parseInt(process.argv[2] || '8942', 10);
-const REPORT = path.join(WORKDIR, 'qa-probe-graze.json');
+const REPORT = path.join(WORKDIR, 'repo-v25', 'sessions', 'probe-logs', 'qa-probe-graze.json');
 const TARGET_GRAZE = 3;
 const BUDGET_MS = 180000;
 

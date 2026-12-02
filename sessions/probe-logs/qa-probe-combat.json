@@ -1,0 +1,579 @@
+{
+  "probe": "combat",
+  "steps": [
+    {
+      "name": "page loads, state exposed",
+      "ok": true,
+      "detail": "{\"mode\":\"attract\",\"wave\":1,\"lives\":3,\"credits\":3,\"enemies\":8}"
+    },
+    {
+      "name": "game starts on click",
+      "ok": true,
+      "detail": "mode=playing wave=1 enemies=6"
+    },
+    {
+      "name": "WASD moves player (4 dirs)",
+      "ok": true,
+      "detail": "{\"KeyW\":{\"dx\":0,\"dy\":-200,\"moved\":true},\"KeyA\":{\"dx\":-230,\"dy\":0,\"moved\":true},\"KeyS\":{\"dx\":230,\"dy\":300,\"moved\":true},\"KeyD\":{\"dx\":190,\"dy\":0,\"moved\":true}}"
+    },
+    {
+      "name": "dash fires (dashCd set, player displaces)",
+      "ok": true,
+      "detail": "maxDashT=0.063 dashCdSeen=true maxDisplacement=107px respawned=false pos 830,660 -> 751,511"
+    },
+    {
+      "name": "parry fires (parryCd set, parry window seen)",
+      "ok": true,
+      "detail": "maxParryT=0.18 parryCdSeen=true"
+    },
+    {
+      "name": "click-hold shoots and kills (score rises)",
+      "ok": false,
+      "detail": "score 120->200 waveKills 1->2 grazeKills=2"
+    },
+    {
+      "name": "player takes a hit (hp/lives drop or invuln seen)",
+      "ok": true,
+      "detail": "php 2->3 lives 2->1 invulnSeen=true"
+    },
+    {
+      "name": "warden takes damage (hp < 100)",
+      "ok": true,
+      "detail": "wardenHp 94.99999999999993 -> 49.99999999999929"
+    },
+    {
+      "name": "score/wave progress during active play",
+      "ok": true,
+      "detail": "score 200->1120 wave 1->2 waveKills=0/8"
+    },
+    {
+      "name": "wave clears and next wave starts",
+      "ok": true,
+      "detail": "wave now=2 score=1120 hazard=surge"
+    },
+    {
+      "name": "G toggles field guide",
+      "ok": true,
+      "detail": "guideOpen true -> false"
+    },
+    {
+      "name": "R restarts mid-game",
+      "ok": true,
+      "detail": "score 1120->0 wave 2->1"
+    },
+    {
+      "name": "live game over reached by idling",
+      "ok": true,
+      "detail": "score=0 wave=1 lives=0 credits=3 highScores=[0]"
+    },
+    {
+      "name": "final score saved to high scores",
+      "ok": true,
+      "detail": "highScores=[0] score=0"
+    },
+    {
+      "name": "R restarts from live game over, credit spent",
+      "ok": true,
+      "detail": "mode=playing credits 3->2 score=0"
+    }
+  ],
+  "consoleErrors": [],
+  "pageErrors": [],
+  "failedRequests": [],
+  "externalRequests": [],
+  "startedAt": "2026-12-02T17:29:48.615Z",
+  "killDetail": "score 120->200 waveKills 1->2 grazeKills=2",
+  "activePlay": {
+    "before": {
+      "mode": "playing",
+      "wave": 1,
+      "score": 200,
+      "multiplier": 1,
+      "chain": 2,
+      "maxChain": 3,
+      "lives": 2,
+      "credits": 3,
+      "px": 845,
+      "py": 437,
+      "php": 2,
+      "wardenHp": 94.99999999999993,
+      "wardenMaxHp": 100,
+      "enemies": [
+        {
+          "id": 2,
+          "kind": "swarm",
+          "x": 538,
+          "y": 427,
+          "hp": 12,
+          "maxHp": 12,
+          "state": "walk",
+          "face": 0.03,
+          "armorBroken": false
+        },
+        {
+          "id": 3,
+          "kind": "dasher",
+          "x": 1007,
+          "y": 327,
+          "hp": 30,
+          "maxHp": 30,
+          "state": "windup",
+          "face": 2.93,
+          "armorBroken": false
+        },
+        {
+          "id": 4,
+          "kind": "dasher",
+          "x": 1013,
+          "y": 490,
+          "hp": 30,
+          "maxHp": 30,
+          "state": "windup",
+          "face": -2.92,
+          "armorBroken": false
+        },
+        {
+          "id": 6,
+          "kind": "dasher",
+          "x": 615,
+          "y": 397,
+          "hp": 30,
+          "maxHp": 30,
+          "state": "windup",
+          "face": 0.3,
+          "armorBroken": false
+        }
+      ],
+      "boss": null,
+      "hazard": "storm",
+      "nextWave": [
+        "swarm",
+        "spitter",
+        "spitter",
+        "swarm",
+        "dasher",
+        "swarm",
+        "spitter",
+        "dasher"
+      ],
+      "nextBoss": false,
+      "shots": 2,
+      "enemyShots": 0,
+      "enemyShotsPos": [],
+      "counterKills": {
+        "swarm": 1
+      },
+      "grazeKills": 2,
+      "waveKills": 2,
+      "waveTotal": 6,
+      "betweenWaves": false,
+      "dashT": -0.003,
+      "dashCd": 0,
+      "parryT": -0.003,
+      "parryCd": 0.52,
+      "invulnT": 0.58,
+      "fireCd": 0,
+      "grazeCharge": 32.41666666666666,
+      "overdriveT": 0,
+      "victoryT": 0,
+      "siegeBroken": false,
+      "time": 6.6,
+      "guideOpen": false,
+      "highScores": [],
+      "floaters": [
+        "+80 GRAZE x1"
+      ]
+    },
+    "after": {
+      "mode": "playing",
+      "wave": 2,
+      "score": 1120,
+      "multiplier": 2,
+      "chain": 5,
+      "maxChain": 5,
+      "lives": 1,
+      "credits": 3,
+      "px": 707,
+      "py": 403,
+      "php": 3,
+      "wardenHp": 49.99999999999929,
+      "wardenMaxHp": 100,
+      "enemies": [
+        {
+          "id": 7,
+          "kind": "swarm",
+          "x": 724,
+          "y": 179,
+          "hp": 13,
+          "maxHp": 13,
+          "state": "walk",
+          "face": 1.65,
+          "armorBroken": false
+        },
+        {
+          "id": 8,
+          "kind": "spitter",
+          "x": 102,
+          "y": 389,
+          "hp": 43,
+          "maxHp": 43,
+          "state": "walk",
+          "face": 0.02,
+          "armorBroken": false
+        },
+        {
+          "id": 9,
+          "kind": "spitter",
+          "x": 1006,
+          "y": 653,
+          "hp": 43,
+          "maxHp": 43,
+          "state": "walk",
+          "face": -2.44,
+          "armorBroken": false
+        },
+        {
+          "id": 10,
+          "kind": "swarm",
+          "x": 400,
+          "y": 167,
+          "hp": 13,
+          "maxHp": 13,
+          "state": "walk",
+          "face": 0.65,
+          "armorBroken": false
+        },
+        {
+          "id": 11,
+          "kind": "dasher",
+          "x": 1179,
+          "y": 240,
+          "hp": 32,
+          "maxHp": 32,
+          "state": "walk",
+          "face": 2.84,
+          "armorBroken": false
+        },
+        {
+          "id": 12,
+          "kind": "swarm",
+          "x": 1031,
+          "y": 641,
+          "hp": 13,
+          "maxHp": 13,
+          "state": "walk",
+          "face": -2.51,
+          "armorBroken": false
+        },
+        {
+          "id": 13,
+          "kind": "spitter",
+          "x": 1124,
+          "y": 654,
+          "hp": 43,
+          "maxHp": 43,
+          "state": "walk",
+          "face": -2.6,
+          "armorBroken": false
+        },
+        {
+          "id": 14,
+          "kind": "dasher",
+          "x": 1179,
+          "y": 288,
+          "hp": 32,
+          "maxHp": 32,
+          "state": "walk",
+          "face": 2.93,
+          "armorBroken": false
+        }
+      ],
+      "boss": null,
+      "hazard": "surge",
+      "nextWave": [
+        "swarm",
+        "spitter",
+        "shielder",
+        "spitter",
+        "dasher",
+        "spitter",
+        "ironclad",
+        "ironclad",
+        "dasher",
+        "swarm"
+      ],
+      "nextBoss": false,
+      "shots": 1,
+      "enemyShots": 0,
+      "enemyShotsPos": [],
+      "counterKills": {
+        "swarm": 1,
+        "dasher": 1
+      },
+      "grazeKills": 3,
+      "waveKills": 0,
+      "waveTotal": 8,
+      "betweenWaves": false,
+      "dashT": -0.003,
+      "dashCd": 0,
+      "parryT": -0.003,
+      "parryCd": 0,
+      "invulnT": 0,
+      "fireCd": 0,
+      "grazeCharge": 10.250000000000226,
+      "overdriveT": 0,
+      "victoryT": 0,
+      "siegeBroken": false,
+      "time": 15.2,
+      "guideOpen": false,
+      "highScores": [],
+      "floaters": [
+        "WAVE 2"
+      ]
+    }
+  },
+  "waveClear": {
+    "cleared": true,
+    "wave": 2
+  },
+  "gameOver": {
+    "mode": "gameover",
+    "wave": 1,
+    "score": 0,
+    "multiplier": 1,
+    "chain": 0,
+    "maxChain": 0,
+    "lives": 0,
+    "credits": 3,
+    "px": 640,
+    "py": 580,
+    "php": 2,
+    "wardenHp": 0,
+    "wardenMaxHp": 100,
+    "enemies": [
+      {
+        "id": 1,
+        "kind": "dasher",
+        "x": 635,
+        "y": 394,
+        "hp": 30,
+        "maxHp": 30,
+        "state": "windup",
+        "face": 1.13,
+        "armorBroken": false
+      },
+      {
+        "id": 2,
+        "kind": "dasher",
+        "x": 444,
+        "y": 371,
+        "hp": 30,
+        "maxHp": 30,
+        "state": "windup",
+        "face": 0.17,
+        "armorBroken": false
+      },
+      {
+        "id": 3,
+        "kind": "dasher",
+        "x": 605,
+        "y": 394,
+        "hp": 30,
+        "maxHp": 30,
+        "state": "windup",
+        "face": 0.29,
+        "armorBroken": false
+      },
+      {
+        "id": 4,
+        "kind": "dasher",
+        "x": 581,
+        "y": 454,
+        "hp": 30,
+        "maxHp": 30,
+        "state": "windup",
+        "face": 1.13,
+        "armorBroken": false
+      },
+      {
+        "id": 5,
+        "kind": "dasher",
+        "x": 642,
+        "y": 580,
+        "hp": 30,
+        "maxHp": 30,
+        "state": "charge",
+        "face": -0.05,
+        "armorBroken": false
+      },
+      {
+        "id": 6,
+        "kind": "swarm",
+        "x": 668,
+        "y": 579,
+        "hp": 12,
+        "maxHp": 12,
+        "state": "walk",
+        "face": 3.09,
+        "armorBroken": false
+      }
+    ],
+    "boss": null,
+    "hazard": "storm",
+    "nextWave": [
+      "swarm",
+      "swarm",
+      "swarm",
+      "dasher",
+      "spitter",
+      "spitter",
+      "swarm",
+      "spitter"
+    ],
+    "nextBoss": false,
+    "shots": 0,
+    "enemyShots": 0,
+    "enemyShotsPos": [],
+    "counterKills": {},
+    "grazeKills": 0,
+    "waveKills": 0,
+    "waveTotal": 6,
+    "betweenWaves": false,
+    "dashT": 0,
+    "dashCd": 0,
+    "parryT": 0,
+    "parryCd": 0,
+    "invulnT": 0.07,
+    "fireCd": 0,
+    "grazeCharge": 0,
+    "overdriveT": 0,
+    "victoryT": 0,
+    "siegeBroken": false,
+    "time": 12.63,
+    "guideOpen": false,
+    "highScores": [
+      0
+    ],
+    "floaters": []
+  },
+  "afterRestart": {
+    "mode": "playing",
+    "wave": 1,
+    "score": 0,
+    "multiplier": 1,
+    "chain": 0,
+    "maxChain": 0,
+    "lives": 3,
+    "credits": 2,
+    "px": 640,
+    "py": 560,
+    "php": 3,
+    "wardenHp": 100,
+    "wardenMaxHp": 100,
+    "enemies": [
+      {
+        "id": 1,
+        "kind": "swarm",
+        "x": 1114,
+        "y": 271,
+        "hp": 12,
+        "maxHp": 12,
+        "state": "walk",
+        "face": 2.59,
+        "armorBroken": false
+      },
+      {
+        "id": 2,
+        "kind": "swarm",
+        "x": 179,
+        "y": 578,
+        "hp": 12,
+        "maxHp": 12,
+        "state": "walk",
+        "face": -0.04,
+        "armorBroken": false
+      },
+      {
+        "id": 3,
+        "kind": "swarm",
+        "x": 169,
+        "y": 319,
+        "hp": 12,
+        "maxHp": 12,
+        "state": "walk",
+        "face": 0.47,
+        "armorBroken": false
+      },
+      {
+        "id": 4,
+        "kind": "dasher",
+        "x": 1156,
+        "y": 343,
+        "hp": 30,
+        "maxHp": 30,
+        "state": "walk",
+        "face": 3.02,
+        "armorBroken": false
+      },
+      {
+        "id": 5,
+        "kind": "swarm",
+        "x": 179,
+        "y": 556,
+        "hp": 12,
+        "maxHp": 12,
+        "state": "walk",
+        "face": 0.01,
+        "armorBroken": false
+      },
+      {
+        "id": 6,
+        "kind": "swarm",
+        "x": 928,
+        "y": 218,
+        "hp": 12,
+        "maxHp": 12,
+        "state": "walk",
+        "face": 2.27,
+        "armorBroken": false
+      }
+    ],
+    "boss": null,
+    "hazard": "storm",
+    "nextWave": [
+      "dasher",
+      "dasher",
+      "dasher",
+      "spitter",
+      "swarm",
+      "dasher",
+      "swarm",
+      "spitter"
+    ],
+    "nextBoss": false,
+    "shots": 0,
+    "enemyShots": 0,
+    "enemyShotsPos": [],
+    "counterKills": {},
+    "grazeKills": 0,
+    "waveKills": 0,
+    "waveTotal": 6,
+    "betweenWaves": false,
+    "dashT": 0,
+    "dashCd": 0,
+    "parryT": 0,
+    "parryCd": 0,
+    "invulnT": 0,
+    "fireCd": 0,
+    "grazeCharge": 0,
+    "overdriveT": 0,
+    "victoryT": 0,
+    "siegeBroken": false,
+    "time": 1.08,
+    "guideOpen": false,
+    "highScores": [
+      0
+    ],
+    "floaters": []
+  }
+}

@@ -27,7 +27,7 @@ import { execFileSync } from 'node:child_process';
 import { WORKDIR, SHOT_DIR, serve, launchBrowser, attachCollectors, state, clickStart, sleep, nearestEnemy, driveBot, releaseAllKeys } from './probe_common.mjs';
 
 const PORT = parseInt(process.argv[2] || '8947', 10);
-const REPORT = path.join(WORKDIR, 'qa-check-768.json');
+const REPORT = path.join(WORKDIR, 'repo-v25', 'sessions', 'probe-logs', 'qa-check-768.json');
 const PY = '/home/hatch/workspace/tools/playwright-venv/bin/python';
 const BUDGET_MS = 240000;
 
@@ -83,8 +83,8 @@ function pixelDiff(a, b) {
     await pageG.keyboard.press('KeyG');
     await sleep(800);
     const gState = await state(pageG);
-    await pageG.screenshot({ path: path.join(WORKDIR, 'qa-768-guide.png') });
-    const gShotBytes = fs.statSync(path.join(WORKDIR, 'qa-768-guide.png')).size;
+    await pageG.screenshot({ path: path.join(WORKDIR, 'repo-v25', 'sessions', 'probe-logs', 'qa-768-guide.png') });
+    const gShotBytes = fs.statSync(path.join(WORKDIR, 'repo-v25', 'sessions', 'probe-logs', 'qa-768-guide.png')).size;
     R.guide768 = { guideOpen: gState?.guideOpen, shotBytes: gShotBytes };
     Object.assign(R, { consoleErrors: [...CG.consoleErrors], pageErrors: [...CG.pageErrors], failedRequests: [...CG.failedRequests], externalRequests: [...CG.externalRequests] });
     await pageG.close();
@@ -128,13 +128,13 @@ function pixelDiff(a, b) {
       gearTarget = tgt;
       // Frame A: full screenshot + the enemy's PROJECTED screen position.
       const posA = await screenPos(tgt);
-      await page.screenshot({ path: path.join(WORKDIR, 'qa-gear-frame-a.png') });
+      await page.screenshot({ path: path.join(WORKDIR, 'repo-v25', 'sessions', 'probe-logs', 'qa-gear-frame-a.png') });
       frameA = { id: tgt.id, kind: tgt.kind, world: { x: tgt.x, y: tgt.y }, screen: posA, time: s.time ?? null };
       await sleep(1500);
       const s2 = await state(page);
       const same = s2 && s2.enemies.find((e) => e.id === tgt.id);
       const posB = same ? await screenPos(same) : null;
-      await page.screenshot({ path: path.join(WORKDIR, 'qa-gear-frame-b.png') });
+      await page.screenshot({ path: path.join(WORKDIR, 'repo-v25', 'sessions', 'probe-logs', 'qa-gear-frame-b.png') });
       frameB = same ? { id: same.id, kind: same.kind, world: { x: same.x, y: same.y }, screen: posB, time: s2.time ?? null } : null;
       // Keep playing a little so the scene stays alive for the shot checks.
       await driveBot(page, held, { tx: tgt.x, ty: tgt.y, ax: tgt.x, ay: tgt.y, fire: true });
@@ -142,12 +142,12 @@ function pixelDiff(a, b) {
     }
     await releaseAllKeys(page, held);
     if (frameA && frameB) {
-      const cropA = path.join(WORKDIR, 'qa-gear-a.png');
-      const cropB = path.join(WORKDIR, 'qa-gear-b.png');
+      const cropA = path.join(WORKDIR, 'repo-v25', 'sessions', 'probe-logs', 'qa-gear-a.png');
+      const cropB = path.join(WORKDIR, 'repo-v25', 'sessions', 'probe-logs', 'qa-gear-b.png');
       // Enemy sprite centre sits ~24px above the projected ground point
       // (48*scale lift); the 220px crop tolerates that offset easily.
-      cropPng(path.join(WORKDIR, 'qa-gear-frame-a.png'), cropA, frameA.screen.x - 110, frameA.screen.y - 110, 220, 220);
-      cropPng(path.join(WORKDIR, 'qa-gear-frame-b.png'), cropB, frameB.screen.x - 110, frameB.screen.y - 110, 220, 220);
+      cropPng(path.join(WORKDIR, 'repo-v25', 'sessions', 'probe-logs', 'qa-gear-frame-a.png'), cropA, frameA.screen.x - 110, frameA.screen.y - 110, 220, 220);
+      cropPng(path.join(WORKDIR, 'repo-v25', 'sessions', 'probe-logs', 'qa-gear-frame-b.png'), cropB, frameB.screen.x - 110, frameB.screen.y - 110, 220, 220);
       const diff = pixelDiff(cropA, cropB);
       const speed = await gearSpeed(frameA.kind);
       const dt = (frameB.time !== null && frameA.time !== null) ? +(frameB.time - frameA.time).toFixed(2) : null;
@@ -172,22 +172,22 @@ function pixelDiff(a, b) {
     const boss = findShot('03-boss-wave');
     const guide = findShot('02-field-guide');
     if (cover) {
-      const dst = path.join(WORKDIR, 'qa-shot01-768.png');
+      const dst = path.join(WORKDIR, 'repo-v25', 'sessions', 'probe-logs', 'qa-shot01-768.png');
       const bytes = downscaleTo(cover, dst, 768, 480);
       R.downscales['01-cover-combat-768'] = { file: 'qa-shot01-768.png', bytes };
     }
     if (boss) {
-      const dst = path.join(WORKDIR, 'qa-shot03-768.png');
+      const dst = path.join(WORKDIR, 'repo-v25', 'sessions', 'probe-logs', 'qa-shot03-768.png');
       const bytes = downscaleTo(boss, dst, 768, 480);
       R.downscales['03-boss-wave-768'] = { file: 'qa-shot03-768.png', bytes };
     }
     if (guide) {
-      const dst = path.join(WORKDIR, 'qa-shot02-768.png');
+      const dst = path.join(WORKDIR, 'repo-v25', 'sessions', 'probe-logs', 'qa-shot02-768.png');
       const bytes = downscaleTo(guide, dst, 768, 480);
       R.downscales['02-field-guide-768'] = { file: 'qa-shot02-768.png', bytes };
     }
     if (cover) {
-      const dst300 = path.join(WORKDIR, 'qa-cover-300px.png');
+      const dst300 = path.join(WORKDIR, 'repo-v25', 'sessions', 'probe-logs', 'qa-cover-300px.png');
       execFileSync(PY, ['-c', 'import sys; from PIL import Image; im = Image.open(sys.argv[1]).convert("RGB"); w, h = im.size; im.resize((300, round(h * 300 / w))).save(sys.argv[2])', cover, dst300], { stdio: 'pipe' });
       R.downscales['01-cover-combat-300'] = { file: 'qa-cover-300px.png', bytes: fs.statSync(dst300).size };
     }

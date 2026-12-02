@@ -12,7 +12,7 @@ import { execFileSync } from 'node:child_process';
 import { WORKDIR, serve, launchBrowser, attachCollectors, state, clickStart, sleep, nearestEnemy, driveBot, releaseAllKeys, detectRestart } from './probe_common.mjs';
 
 const PORT = parseInt(process.argv[2] || '8951', 10);
-const REPORT = path.join(WORKDIR, 'qa-check-boss-gear.json');
+const REPORT = path.join(WORKDIR, 'repo-v25', 'sessions', 'probe-logs', 'qa-check-boss-gear.json');
 const PY = '/home/hatch/workspace/tools/playwright-venv/bin/python';
 const BUDGET_MS = 420000; // 7 min
 
@@ -65,15 +65,15 @@ const cropPng = (src, dst, x, y, w, h) => {
       if (s.boss) {
         const gA = await bossGearScreen();
         if (!gA) { await sleep(200); continue; }
-        await page.screenshot({ path: path.join(WORKDIR, 'qa-bossgear-frame-a.png') });
+        await page.screenshot({ path: path.join(WORKDIR, 'repo-v25', 'sessions', 'probe-logs', 'qa-bossgear-frame-a.png') });
         await sleep(1500);
         const gB = await bossGearScreen();
         if (!gB) { await sleep(200); continue; }
-        await page.screenshot({ path: path.join(WORKDIR, 'qa-bossgear-frame-b.png') });
+        await page.screenshot({ path: path.join(WORKDIR, 'repo-v25', 'sessions', 'probe-logs', 'qa-bossgear-frame-b.png') });
         const dt = +(gB.time - gA.time).toFixed(2);
         const expectedDeg = +((dt * gA.speed * 180 / Math.PI) % 360).toFixed(1);
-        cropPng(path.join(WORKDIR, 'qa-bossgear-frame-a.png'), path.join(WORKDIR, 'qa-bossgear-a.png'), gA.x - 80, gA.y - 80, 160, 160);
-        cropPng(path.join(WORKDIR, 'qa-bossgear-frame-b.png'), path.join(WORKDIR, 'qa-bossgear-b.png'), gB.x - 80, gB.y - 80, 160, 160);
+        cropPng(path.join(WORKDIR, 'repo-v25', 'sessions', 'probe-logs', 'qa-bossgear-frame-a.png'), path.join(WORKDIR, 'repo-v25', 'sessions', 'probe-logs', 'qa-bossgear-a.png'), gA.x - 80, gA.y - 80, 160, 160);
+        cropPng(path.join(WORKDIR, 'repo-v25', 'sessions', 'probe-logs', 'qa-bossgear-frame-b.png'), path.join(WORKDIR, 'repo-v25', 'sessions', 'probe-logs', 'qa-bossgear-b.png'), gB.x - 80, gB.y - 80, 160, 160);
         R.gear = { anchorA: gA, anchorB: gB, dtS: dt, expectedRotationDeg: expectedDeg };
         console.log(`  boss gear: anchor (${gA.x},${gA.y}) -> (${gB.x},${gB.y}) dt=${dt}s speed=${gA.speed} rad/s expected rotation=${expectedDeg} deg phase=${gA.phase} hp=${gA.bossHp}`);
         shot = true;

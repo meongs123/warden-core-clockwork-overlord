@@ -1,0 +1,53 @@
+{
+  "probe": "graze",
+  "steps": [
+    {
+      "name": "game starts for graze probe",
+      "ok": true,
+      "detail": "mode=playing wave=1"
+    },
+    {
+      "name": "graze kills register (S.grazeKills >= 3)",
+      "ok": true,
+      "detail": "total grazeKills=3 (target 3) in 11s, final wave=1 score=610"
+    },
+    {
+      "name": "GRAZE floater shown (double-points label)",
+      "ok": true,
+      "detail": "floaters seen: [\"+80 GRAZE x1\",\"+80 GRAZE x2\",\"+160 GRAZE x2\"]"
+    },
+    {
+      "name": "multiplier climbs past x1 (chain pays for risk)",
+      "ok": true,
+      "detail": "maxMultiplier=x2 maxChain=6"
+    },
+    {
+      "name": "Graze Charge Bar fills from graze play (visual charge system)",
+      "ok": false,
+      "detail": "maxGrazeCharge=0 overdriveSeen=true (charge: near miss +8, graze kill +20; 40 = 6s Overdrive)"
+    }
+  ],
+  "consoleErrors": [],
+  "pageErrors": [],
+  "failedRequests": [],
+  "externalRequests": [],
+  "startedAt": "2026-12-02T17:29:48.619Z",
+  "grazeKillsTotal": 3,
+  "maxMultiplierSeen": 2,
+  "maxChainSeen": 6,
+  "maxGrazeChargeSeen": 0,
+  "overdriveSeen": true,
+  "grazeFloatersSeen": [
+    "+80 GRAZE x1",
+    "+80 GRAZE x2",
+    "+160 GRAZE x2"
+  ],
+  "runs": [
+    {
+      "endScore": 610,
+      "wave": 1,
+      "grazeKills": 4,
+      "mode": "playing"
+    }
+  ]
+}

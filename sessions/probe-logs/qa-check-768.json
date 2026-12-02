@@ -1,0 +1,97 @@
+{
+  "probe": "check-768",
+  "steps": [
+    {
+      "name": "(a) guide opens at 768x480 (shot for visual check)",
+      "ok": true,
+      "detail": "guideOpen=true qa-768-guide.png 194008 bytes — VISUAL: HUD top + ENEMY COUNTERS panel hidden, COUNTER text inside parchment"
+    },
+    {
+      "name": "(c) Sprite Baker wired (index loads it, window.PrismSprites live)",
+      "ok": true,
+      "detail": "indexLoads=true bakerFile=true defsFile=true window.PrismSprites=true"
+    },
+    {
+      "name": "(c) gear-rotation pair captured (2 frames, same enemy, 1.5s apart)",
+      "ok": true,
+      "detail": "diff=92.6% expected rotation=109.8 deg (dt=4.1s x 2 rad/s) crops qa-gear-a.png/qa-gear-b.png — VISUAL: brass spoke+rivet angle must differ"
+    },
+    {
+      "name": "(b) shots 01+03 downscaled to 768x480 for header/hazard check",
+      "ok": true,
+      "detail": "{\"01-cover-combat-768\":{\"file\":\"qa-shot01-768.png\",\"bytes\":350343},\"03-boss-wave-768\":{\"file\":\"qa-shot03-768.png\",\"bytes\":328522},\"02-field-guide-768\":{\"file\":\"qa-shot02-768.png\",\"bytes\":312663},\"01-cover-combat-300\":{\"file\":\"qa-cover-300px.png\",\"bytes\":69722}}"
+    },
+    {
+      "name": "(b) cover downscaled to 300px",
+      "ok": true,
+      "detail": "{\"file\":\"qa-cover-300px.png\",\"bytes\":69722}"
+    }
+  ],
+  "consoleErrors": [],
+  "pageErrors": [],
+  "failedRequests": [],
+  "externalRequests": [],
+  "startedAt": "2026-12-02T17:33:06.636Z",
+  "guide768": {
+    "guideOpen": true,
+    "shotBytes": 194008
+  },
+  "downscales": {
+    "01-cover-combat-768": {
+      "file": "qa-shot01-768.png",
+      "bytes": 350343
+    },
+    "03-boss-wave-768": {
+      "file": "qa-shot03-768.png",
+      "bytes": 328522
+    },
+    "02-field-guide-768": {
+      "file": "qa-shot02-768.png",
+      "bytes": 312663
+    },
+    "01-cover-combat-300": {
+      "file": "qa-cover-300px.png",
+      "bytes": 69722
+    }
+  },
+  "gear": {
+    "target": {
+      "id": 5,
+      "kind": "swarm",
+      "world": {
+        "x": 161,
+        "y": 594
+      },
+      "screen": {
+        "x": 328,
+        "y": 183
+      },
+      "time": 0.87
+    },
+    "targetLater": {
+      "id": 5,
+      "kind": "swarm",
+      "world": {
+        "x": 496,
+        "y": 570
+      },
+      "screen": {
+        "x": 587,
+        "y": 313
+      },
+      "time": 4.97
+    },
+    "diffPct": 92.6,
+    "gearSpeedRadS": 2,
+    "dtS": 4.1,
+    "expectedRotationDeg": 109.8,
+    "cropA": "qa-gear-a.png",
+    "cropB": "qa-gear-b.png"
+  },
+  "baker": {
+    "indexLoadsBaker": true,
+    "bakerFile": true,
+    "defsFile": true,
+    "windowPrismSprites": true
+  }
+}
